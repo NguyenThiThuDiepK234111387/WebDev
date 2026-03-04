@@ -1,99 +1,107 @@
 import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
 import { AppRoutingModule, RoutingComponent } from './app-routing-module';
 import { App } from './app';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import { Ptb2 } from './ptb2/ptb2';
+import { LearnDirective } from './learn-directive/learn-directive';
 import { About } from './about/about';
 import { Contact } from './contact/contact';
-import { Customerdetail } from './customerdetail/customerdetail';
 import { Learnbinding } from './learnbinding/learnbinding';
 import { Ptb1 } from './ptb1/ptb1';
-import { Ptb2 } from './ptb2/ptb2';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { Learndirective } from './learndirective/learndirective';
-import { Listcustomer } from './listcustomer/listcustomer';
-import { Listcustomer2 } from './listcustomer2/listcustomer2';
-import { Listcustomer3 } from './listcustomer3/listcustomer3';
-import { Notfound } from './notfound/notfound';
-import { Listproduct } from './listproduct/listproduct';
-import { Productdetail } from './productdetail/productdetail';
-import { FakeProduct } from './fake-product/fake-product';
+import {Ex10Component} from './ex10/ex10';
+import { ListCustomer } from './list-customer/list-customer';
+import { ListCustomer2 } from './list-customer2/list-customer2';
+import { CustomerDetails } from './customer-details/customer-details';
+import { ListCustomer3 } from './list-customer3/list-customer3';  
 import { HttpClientModule } from '@angular/common/http';
-import { EX18 } from './ex18/ex18';
-import { EX13 } from './ex13/ex13';
-import { EX14 } from './ex14/ex14';
-import { EX10 } from './ex10/ex10';
-import { EX26 } from './ex26/ex26';
-import { Ex27 } from './ex27/ex27';
-import { Ex19 } from './ex19/ex19';
-import { ServiceProductImageEventDetail } from './service-product-image-event-detail/service-product-image-event-detail';
-import { Product } from './product/product';
+import { Ex14 } from './ex14/ex14';
+import { NotFound } from './not-found/not-found';
 import { ListProduct } from './list-product/list-product';
-import { ServiceProduct } from './service-product/service-product';
+import { ProductDetails } from './product-details/product-details';
+import { Ex13 } from './ex13/ex13';
+import { ServiceProductImageDetails } from './service-product-image-details/service-product-image-details';
+import { Ex18 } from './ex18/ex18';
+import { Ex19 } from './ex19/ex19';
+import { Product19 } from './product19/product19';
+import { Listproduct19 } from './listproduct19/listproduct19';
+import { Login19 } from './login19/login19';
+import { Serviceproduct19 } from './serviceproduct19/serviceproduct19';
+import { DongABankComponent } from './dong-abank-component/dong-abank-component';
+import { FakeProductComponent } from './fake-product-component/fake-product-component';
+import { Books } from './books/books';
+import { Ex27 } from './ex27/ex27';
 import { Ex28 } from './ex28/ex28';
 import { Form } from './form/form';
-import { Reactiveform } from './reactiveform/reactiveform';
-import { Books } from './books/books';
+import { ReactiveForm } from './reactive-form/reactive-form';
 import { BookDetail } from './book-detail/book-detail';
-import { FileUpload } from './file-upload/file-upload';
+import { FildUpload } from './fild-upload/fild-upload';
 import { NewBook } from './new-book/new-book';
-import { Ex50 } from './ex50/ex50';
-import { Ex50New } from './ex50/ex50-new/ex50-new';
-import { Ex50Edit } from './ex50/ex50-edit/ex50-edit';
-import { Ex50Detail } from './ex50/ex50-detail/ex50-detail';
 import { BookUpdate } from './book-update/book-update';
-import { Fashion } from './fashion/fashion';
-
+import { BookDelete } from './book-delete/book-delete';
+import { Ex50 } from './ex50/ex50';
+import { Ex50BookDetails } from './ex50-book-details/ex50-book-details';
+import { Ex50NewBook } from './ex50-new-book/ex50-new-book';
+import { Ex50BookEdit } from './ex50-book-edit/ex50-book-edit';
+import { Ex50BookDelete } from './ex50-book-delete/ex50-book-delete';
+import { Momo } from './momo/momo';
+import { PaymentResult } from './payment-result/payment-result';
+import { ProductMomo } from './product-momo/product-momo';
 @NgModule({
   declarations: [
     App,
+    Ptb2,
+    LearnDirective,
     About,
     Contact,
-    Customerdetail,
     Learnbinding,
     Ptb1,
-    Ptb2,
-    Learndirective,
-    Listcustomer,
-    Listcustomer2,
-    Listcustomer3,
-    Notfound,
-    Listproduct,
-    Productdetail,
-    FakeProduct,
-    EX13,
-    EX14,
-    EX18,
-    EX10,
-    EX26,
-    Ex27,
-    Ex19,
-    ServiceProductImageEventDetail,
-    Product,
+    Ex10Component,
+    ListCustomer,
+    ListCustomer2,
+    CustomerDetails,
+    ListCustomer3,
+    Ex14,
+    NotFound,
     ListProduct,
-    ServiceProduct,
+    ProductDetails,
+    Ex13,
+    ServiceProductImageDetails,
+    Ex18,
+    Ex19,
+    Product19,
+    Listproduct19,
+    Login19,
+    Serviceproduct19,
     RoutingComponent,
+    DongABankComponent,
+    FakeProductComponent,
+    Books,
+    Ex27,
     Ex28,
     Form,
-    Reactiveform,
-    Books,
+    ReactiveForm,
     BookDetail,
-    FileUpload,
+    FildUpload,
     NewBook,
-    Ex50,
-    Ex50New,
-    Ex50Edit,
-    Ex50Detail,
     BookUpdate,
-    Fashion,
-    
+    BookDelete,
+    Ex50,
+    Ex50BookDetails,
+    Ex50NewBook,
+    Ex50BookEdit,
+    Ex50BookDelete,
+    Momo,
+    PaymentResult,
+    ProductMomo,
+
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule, 
+    AppRoutingModule,
     FormsModule,
-    HttpClientModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    HttpClientModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners()

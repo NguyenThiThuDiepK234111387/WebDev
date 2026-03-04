@@ -1,5 +1,5 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
-import { BookAPI } from '../myservices/book-api';
+import { Component } from '@angular/core';
+import { BookAPIService } from '../book-api';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
@@ -8,41 +8,33 @@ import { ActivatedRoute, Router } from '@angular/router';
   templateUrl: './books.html',
   styleUrl: './books.css',
 })
-export class Books implements OnInit {
- books:any; 
+export class Books {
+  books:any; 
   errMessage:string='' 
-  constructor(private _service: BookAPI, private router: Router, private activeRouter: ActivatedRoute, private cd: ChangeDetectorRef){ 
-  }
-
-  ngOnInit(): void {
+  constructor(private _service: BookAPIService, private router:Router, private activeRouter:ActivatedRoute){ 
     this._service.getBooks().subscribe({ 
-      next:(data)=>{
-        this.books=data;
-        this.cd.detectChanges();
-      }, 
-      error:(err)=>{
-        this.errMessage=err;
-        this.cd.detectChanges();
-      } 
-    }) 
-  }
- 
-viewdetail(bookId:any)
-{
-  this.router.navigate(['ex41', bookId]);
-}
-process_remove(book:any)
-{
-  if (confirm("Are you sure to delete this book [" + book.BookName + "]?")) 
-    {
-      let bookId=book.BookId;
-      this._service.deleteBook(bookId).subscribe({ 
-      next:(data)=>{
-        this.books=data;
-        this.cd.detectChanges();
-      }, 
+      next:(data)=>{this.books=data}, 
       error:(err)=>{this.errMessage=err} 
     }) 
-    }
-}
+  } 
+  view_detail(bookId:any)
+  {
+    this.router.navigate(['/ex-41', bookId]);
+  }
+  searchBook(bookId:string) 
+  { 
+    this._service.getBook(bookId).subscribe({ 
+      next:(data)=>{this.books=[data]}, 
+      error:(err)=>{this.errMessage=err} 
+    }) 
+  } 
+    updateBook(bookId: string) {
+    console.log('Update book:', bookId);
+    // TODO: xử lý logic update
+  }
+
+  deleteBook(bookId: string) {
+    console.log('Delete book:', bookId);
+    // TODO: xử lý logic delete
+  }
 } 
